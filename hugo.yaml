@@ -1,0 +1,5 @@
+baseURL: localhost:1313
+locale: en-us
+title: RyanBJ Portfolio
+params:
+  description: "A portfolio website showcasing my work and skills."
