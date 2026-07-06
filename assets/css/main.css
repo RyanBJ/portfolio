@@ -1,2 +1,18 @@
 @import "tailwindcss";
-@source "../../layouts"
+@source "../../layouts";
+
+@theme {
+  --color-ink: #0d0b1e;
+  --color-magenta: #e040fb;
+  --color-lavender: #c5b4e3;
+  --color-offwhite: #f0eeff;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility glow-text {
+  text-shadow: 0 0 20px rgba(224, 64, 251, 0.55);
+}
+
+@utility card-glow {
+  transition: box-shadow 250ms ease, border-color 250ms ease, transform 250ms ease;
+}

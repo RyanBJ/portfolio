@@ -1,12 +1,102 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Locale }}">
 <head>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ .Site.Params.description }}">
     <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
     {{ $css := resources.Get "css/main.css" | css.TailwindCSS | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $css.RelPermalink }}">
 </head>
-<body>
+<body class="bg-ink font-sans text-offwhite">
+    <header class="sticky top-0 z-50 border-b border-lavender/10 bg-ink/70 backdrop-blur-md">
+        <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <a href="/" class="text-2xl font-extrabold tracking-tight text-lavender">{{ .Site.Params.wordmark }}</a>
+
+            <div class="hidden items-center gap-8 md:flex">
+                {{ range .Site.Params.nav }}
+                <a href="{{ .url }}" class="font-semibold text-offwhite/90 transition-colors hover:text-magenta">{{ .name }}</a>
+                {{ end }}
+                <span class="h-5 w-px bg-lavender/20"></span>
+                <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener" aria-label="GitHub" class="text-lavender transition-colors hover:text-magenta">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-lavender transition-colors hover:text-magenta">
+                    <i class="fa-brands fa-linkedin text-lg"></i>
+                </a>
+            </div>
+
+            <button id="nav-toggle" class="text-offwhite md:hidden" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-menu">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </nav>
+
+        <div id="nav-menu" class="hidden flex-col gap-4 border-t border-lavender/10 bg-ink/95 px-6 py-5 md:hidden">
+            {{ range .Site.Params.nav }}
+            <a href="{{ .url }}" class="font-semibold text-offwhite/90 hover:text-magenta">{{ .name }}</a>
+            {{ end }}
+            <div class="flex gap-5 pt-2">
+                <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener" aria-label="GitHub" class="text-lavender hover:text-magenta">
+                    <i class="fa-brands fa-github text-lg"></i>
+                </a>
+                <a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-lavender hover:text-magenta">
+                    <i class="fa-brands fa-linkedin text-lg"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
     {{ block "main" . }}{{ end }}
+
+    <footer class="relative overflow-hidden border-t border-lavender/10 bg-ink px-6 py-12">
+        <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-3">
+            <div>
+                <p class="text-xl font-extrabold tracking-tight text-lavender">{{ .Site.Params.wordmark }}</p>
+                <p class="mt-2 text-sm text-offwhite/60">&copy; {{ now.Year }} Ryan Bains-Jordan. All rights reserved.</p>
+            </div>
+            <div class="flex flex-col gap-2 md:items-center">
+                {{ range .Site.Params.nav }}
+                <a href="{{ .url }}" class="text-sm text-offwhite/80 transition-colors hover:text-magenta">{{ .name }}</a>
+                {{ end }}
+            </div>
+            <div class="flex gap-5 md:justify-end">
+                <a href="{{ .Site.Params.social.github }}" target="_blank" rel="noopener" aria-label="GitHub" class="text-lavender transition-colors hover:text-magenta">
+                    <i class="fa-brands fa-github text-xl"></i>
+                </a>
+                <a href="{{ .Site.Params.social.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-lavender transition-colors hover:text-magenta">
+                    <i class="fa-brands fa-linkedin text-xl"></i>
+                </a>
+            </div>
+        </div>
+
+        <svg viewBox="0 0 100 70" class="pointer-events-none absolute -bottom-4 right-6 h-16 w-16 text-lavender/70 md:right-12" aria-hidden="true">
+            <g fill="currentColor">
+                <ellipse cx="48" cy="46" rx="34" ry="23"/>
+                <circle cx="71" cy="23" r="16"/>
+                <path d="M 85 21 L 100 25 L 85 29 Z"/>
+                <circle cx="77" cy="18" r="2" fill="#0d0b1e"/>
+            </g>
+        </svg>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('nav-toggle');
+            var menu = document.getElementById('nav-menu');
+            if (!toggle || !menu) return;
+            toggle.addEventListener('click', function () {
+                var isOpen = menu.style.display === 'flex';
+                menu.style.display = isOpen ? 'none' : 'flex';
+                toggle.setAttribute('aria-expanded', String(!isOpen));
+            });
+        })();
+    </script>
 </body>
 </html>

@@ -3,3 +3,60 @@ locale: en-us
 title: RyanBJ Portfolio
 params:
   description: "A portfolio website showcasing my work and skills."
+  wordmark: "ryanbj"
+  hero:
+    headingPre: "Developer. Analyst. "
+    headingHighlight: "Builder."
+    subtitle: "Ryan Bains-Jordan"
+    bio: "I design and ship full-stack software, wrangle data into insight, and build the tools in between. This is a running log of the projects, docs, and experiments along the way."
+    primaryCta:
+      label: "View Projects"
+      url: "#projects"
+    secondaryCta:
+      label: "My Resume"
+      url: "/resume.pdf"
+  social:
+    github: "https://github.com/RyanBJ"
+    linkedin: "https://www.linkedin.com/in/ryanbainsjordan"
+  nav:
+    - name: "Projects"
+      url: "#projects"
+    - name: "Docs"
+      url: "/docs/"
+    - name: "Timeline"
+      url: "/timeline/"
+  # Each entry: `logo` is a path relative to the assets/ dir (resolved to a
+  # fingerprinted permalink at build time), `url` is where the logo links to.
+  projectLogos:
+    - logo: "logos/savvygaming-magenta.svg"
+      url: "https://savvygaming.net"
+    - logo: "logos/cutortap-magenta.svg"
+      url: "https://cutortap.com"
+    - logo: "logos/cdfw-magenta.svg"
+      url: "https://wildlife.ca.gov"
+  categories:
+    - name: "Web Development"
+      icon: "fa-solid fa-code"
+      description: "Full-stack sites and web apps, from static pages to dynamic platforms."
+      url: "#"
+    - name: "Desktop Apps"
+      icon: "fa-solid fa-desktop"
+      description: "Cross-platform desktop tools built for speed and reliability."
+      url: "#"
+    - name: "Mobile Apps"
+      icon: "fa-solid fa-mobile-screen-button"
+      description: "Native and cross-platform apps for iOS and Android."
+      url: "#"
+    - name: "Cloud Infrastructure"
+      icon: "fa-solid fa-cloud"
+      description: "Infrastructure-as-code, CI/CD pipelines, and scalable cloud systems."
+      url: "#"
+    - name: "Games"
+      icon: "fa-solid fa-gamepad"
+      description: "Small games and interactive experiments built for learning and fun."
+      url: "#"
+  cta:
+    githubLabel: "GitHub Repositories"
+    githubUrl: "https://github.com/RyanBJ"
+    docsLabel: "View Documentation"
+    docsUrl: "/docs/"
